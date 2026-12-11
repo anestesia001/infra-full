@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Inventory Service</title>
+</head>
+<body>
+
+<header>
+    <h1>Inventory Service</h1>
+    <p>Система учёта оборудования</p>
+</header>
+
+<main>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Всего</span>
+            <strong id="total">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Доступно</span>
+            <strong id="available">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Используется</span>
+            <strong id="in_use">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Обслуживание</span>
+            <strong id="maintenance">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Списано</span>
+            <strong id="retired">0</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+
+        <h2 id="form-title">Добавить оборудование</h2>
+
+        <form id="equipment-form">
+
+            <input type="hidden" id="equipment-id">
+
+            <div class="form-grid">
+
+                <input
+                    id="name"
+                    placeholder="Название"
+                    maxlength="255"
+                    required
+                >
+
+                <input
+                    id="category"
+                    placeholder="Категория"
+                    maxlength="100"
+                    required
+                >
+
+                <input
+                    id="serial_number"
+                    placeholder="Серийный номер"
+                    maxlength="100"
+                    required
+                >
+
+                <input
+                    id="location"
+                    placeholder="Расположение"
+                    maxlength="255"
+                    required
+                >
+
+                <select id="status">
+                    <option value="available">
+                        Доступно
+                    </option>
+                    <option value="in_use">
+                        Используется
+                    </option>
+                    <option value="maintenance">
+                        Обслуживание
+                    </option>
+                    <option value="retired">
+                        Списано
+                    </option>
+                </select>
+
+                <textarea
+                    id="description"
+                    placeholder="Описание"
+                ></textarea>
+
+            </div>
+
+            <button type="submit">
+                Сохранить
+            </button>
+
+            <button
+                type="button"
+                id="cancel-edit"
+                class="secondary"
+            >
+                Отмена
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Оборудование</h2>
+
+        <div class="filters">
+
+            <input
+                id="search"
+                placeholder="Поиск оборудования"
+            >
+
+            <select id="status-filter">
+                <option value="">Все статусы</option>
+                <option value="available">
+                    Доступно
+                </option>
+                <option value="in_use">
+                    Используется
+                </option>
+                <option value="maintenance">
+                    Обслуживание
+                </option>
+                <option value="retired">
+                    Списано
+                </option>
+            </select>
+
+            <button id="refresh">
+                Обновить
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Категория</th>
+                        <th>Серийный номер</th>
+                        <th>Расположение</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody id="equipment-list"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <span id="service-info">
+        Connecting to backend...
+    </span>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
